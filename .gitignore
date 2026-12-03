@@ -1,0 +1,8 @@
+build/
+bin/screenshots/
+imgui.ini
+*.user
+*.suo
+.vs/
+vs-bin/
+vs-build/

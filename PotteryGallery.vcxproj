@@ -1,0 +1,193 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build" ToolsVersion="Current">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{8D796BBC-D06A-512D-B218-BBB3333B432E}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>PotteryGallery</RootNamespace>
+    <ProjectName>PotteryGallery</ProjectName>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)vs-bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)vs-build\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>PotteryGallery</TargetName>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)vs-bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)vs-build\$(Platform)\$(Configuration)\</IntDir>
+    <TargetName>PotteryGallery</TargetName>
+    <LocalDebuggerWorkingDirectory>$(OutDir)</LocalDebuggerWorkingDirectory>
+    <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)third_party\glfw\include;$(ProjectDir)third_party\glfw\src;$(ProjectDir)third_party\glad\include;$(ProjectDir)third_party\glm;$(ProjectDir)third_party\imgui;$(ProjectDir)third_party\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_DEBUG;_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>opengl32.lib;user32.lib;gdi32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying shaders and fonts next to the executable</Message>
+      <Command>if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+xcopy /E /I /Y "$(ProjectDir)shaders" "$(OutDir)shaders" &gt;nul
+if errorlevel 1 exit /b 1
+if not exist "$(OutDir)assets" mkdir "$(OutDir)assets"
+xcopy /E /I /Y "$(ProjectDir)assets" "$(OutDir)assets" &gt;nul
+if errorlevel 1 exit /b 1</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;$(ProjectDir)third_party\glfw\include;$(ProjectDir)third_party\glfw\src;$(ProjectDir)third_party\glad\include;$(ProjectDir)third_party\glm;$(ProjectDir)third_party\imgui;$(ProjectDir)third_party\imgui\backends;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>NDEBUG;_GLFW_WIN32;_CRT_SECURE_NO_WARNINGS;WIN32;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>opengl32.lib;user32.lib;gdi32.lib;shell32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Message>Copying shaders and fonts next to the executable</Message>
+      <Command>if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+xcopy /E /I /Y "$(ProjectDir)shaders" "$(OutDir)shaders" &gt;nul
+if errorlevel 1 exit /b 1
+if not exist "$(OutDir)assets" mkdir "$(OutDir)assets"
+xcopy /E /I /Y "$(ProjectDir)assets" "$(OutDir)assets" &gt;nul
+if errorlevel 1 exit /b 1</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">GLFW_INCLUDE_NONE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">GLFW_INCLUDE_NONE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="src\geometry.cpp" />
+    <ClCompile Include="src\graphics.cpp">
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">GLFW_INCLUDE_NONE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <PreprocessorDefinitions Condition="'$(Configuration)|$(Platform)'=='Release|x64'">GLFW_INCLUDE_NONE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\context.c" />
+    <ClCompile Include="third_party\glfw\src\init.c" />
+    <ClCompile Include="third_party\glfw\src\input.c" />
+    <ClCompile Include="third_party\glfw\src\monitor.c" />
+    <ClCompile Include="third_party\glfw\src\platform.c" />
+    <ClCompile Include="third_party\glfw\src\vulkan.c" />
+    <ClCompile Include="third_party\glfw\src\window.c" />
+    <ClCompile Include="third_party\glfw\src\egl_context.c" />
+    <ClCompile Include="third_party\glfw\src\osmesa_context.c" />
+    <ClCompile Include="third_party\glfw\src\null_init.c" />
+    <ClCompile Include="third_party\glfw\src\null_monitor.c" />
+    <ClCompile Include="third_party\glfw\src\null_window.c" />
+    <ClCompile Include="third_party\glfw\src\null_joystick.c" />
+    <ClCompile Include="third_party\glfw\src\win32_module.c" />
+    <ClCompile Include="third_party\glfw\src\win32_time.c" />
+    <ClCompile Include="third_party\glfw\src\win32_thread.c" />
+    <ClCompile Include="third_party\glfw\src\win32_init.c" />
+    <ClCompile Include="third_party\glfw\src\win32_joystick.c" />
+    <ClCompile Include="third_party\glfw\src\win32_monitor.c" />
+    <ClCompile Include="third_party\glfw\src\win32_window.c" />
+    <ClCompile Include="third_party\glfw\src\wgl_context.c" />
+    <ClCompile Include="third_party\glad\src\glad.c" />
+    <ClCompile Include="third_party\imgui\imgui.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp" />
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_glfw.cpp" />
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_opengl3.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\geometry.hpp" />
+    <ClInclude Include="src\graphics.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="shaders\gallery.vert">
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+copy /Y "%(FullPath)" "$(OutDir)shaders\%(Filename)%(Extension)" &gt;nul
+if errorlevel 1 exit /b 1</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)shaders\%(Filename)%(Extension)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Copying changed shader %(Filename)%(Extension)</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+copy /Y "%(FullPath)" "$(OutDir)shaders\%(Filename)%(Extension)" &gt;nul
+if errorlevel 1 exit /b 1</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)shaders\%(Filename)%(Extension)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Copying changed shader %(Filename)%(Extension)</Message>
+    </CustomBuild>
+    <CustomBuild Include="shaders\gallery.frag">
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+copy /Y "%(FullPath)" "$(OutDir)shaders\%(Filename)%(Extension)" &gt;nul
+if errorlevel 1 exit /b 1</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">$(OutDir)shaders\%(Filename)%(Extension)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Copying changed shader %(Filename)%(Extension)</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+copy /Y "%(FullPath)" "$(OutDir)shaders\%(Filename)%(Extension)" &gt;nul
+if errorlevel 1 exit /b 1</Command>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">$(OutDir)shaders\%(Filename)%(Extension)</Outputs>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Copying changed shader %(Filename)%(Extension)</Message>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README_中文.md" />
+    <None Include="docs\VisualStudio打开与编译.md" />
+    <None Include="docs\技术说明.md" />
+    <None Include="THIRD_PARTY.md" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+</Project>

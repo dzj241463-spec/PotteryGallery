@@ -1,0 +1,38 @@
+cmake_minimum_required(VERSION 3.20)
+project(PotteryGallery VERSION 1.0 LANGUAGES C CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(MSVC)
+  set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+set(GLFW_BUILD_DOCS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(GLFW_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(GLFW_INSTALL OFF CACHE BOOL "" FORCE)
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+add_subdirectory(third_party/glfw EXCLUDE_FROM_ALL)
+find_package(OpenGL REQUIRED)
+add_library(glad STATIC third_party/glad/src/glad.c)
+target_include_directories(glad PUBLIC third_party/glad/include)
+add_library(imgui STATIC
+  third_party/imgui/imgui.cpp third_party/imgui/imgui_draw.cpp
+  third_party/imgui/imgui_tables.cpp third_party/imgui/imgui_widgets.cpp
+  third_party/imgui/backends/imgui_impl_glfw.cpp
+  third_party/imgui/backends/imgui_impl_opengl3.cpp)
+target_include_directories(imgui PUBLIC third_party/imgui third_party/imgui/backends)
+target_link_libraries(imgui PUBLIC glfw OpenGL::GL)
+add_library(gallery_geometry STATIC src/geometry.cpp)
+target_include_directories(gallery_geometry PUBLIC src third_party/glm)
+add_executable(PotteryGallery src/main.cpp src/graphics.cpp)
+target_link_libraries(PotteryGallery PRIVATE gallery_geometry glad imgui OpenGL::GL)
+target_compile_definitions(PotteryGallery PRIVATE GLFW_INCLUDE_NONE)
+if(MSVC)
+  target_compile_options(PotteryGallery PRIVATE /W4 /utf-8)
+  target_compile_options(gallery_geometry PRIVATE /W4 /utf-8)
+endif()
+add_custom_command(TARGET PotteryGallery POST_BUILD
+  COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/shaders" "$<TARGET_FILE_DIR:PotteryGallery>/shaders"
+  COMMAND ${CMAKE_COMMAND} -E copy_directory "${CMAKE_SOURCE_DIR}/assets" "$<TARGET_FILE_DIR:PotteryGallery>/assets")
+enable_testing()
+add_test(NAME procedural_geometry COMMAND PotteryGallery --self-test)

@@ -1,0 +1,160 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="Current">
+  <ItemGroup>
+    <Filter Include="Dependencies">
+      <UniqueIdentifier>{ECACAD17-04E4-5304-96B5-266DC3B69171}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dependencies\GLAD">
+      <UniqueIdentifier>{CB976E00-B2E4-5F24-8163-581F8932DD00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dependencies\GLFW">
+      <UniqueIdentifier>{11C13A42-71AC-56D9-AAA3-7A387FC43BD1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dependencies\ImGui">
+      <UniqueIdentifier>{AF222A30-6F3F-5C4C-BE1F-173CE40B071E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Documents">
+      <UniqueIdentifier>{046B5052-E141-54D0-A7BB-E00FD8730365}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shaders">
+      <UniqueIdentifier>{11305273-EE2A-57D0-AC68-1E07666E6ECC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source">
+      <UniqueIdentifier>{423D9A69-0AA3-510E-81AB-B8C7E960DC57}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Application">
+      <UniqueIdentifier>{9AC49F4C-D1D4-51BA-9E50-D39483AA4B50}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Geometry">
+      <UniqueIdentifier>{C66230B4-928A-5D75-A43F-2C0F36477C6E}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Rendering">
+      <UniqueIdentifier>{0CF9A039-1F6B-553F-8E8B-7D71591E2157}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp">
+      <Filter>Source\Application</Filter>
+    </ClCompile>
+    <ClCompile Include="src\geometry.cpp">
+      <Filter>Source\Geometry</Filter>
+    </ClCompile>
+    <ClCompile Include="src\graphics.cpp">
+      <Filter>Source\Rendering</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\context.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\init.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\input.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\monitor.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\platform.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\vulkan.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\window.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\egl_context.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\osmesa_context.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\null_init.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\null_monitor.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\null_window.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\null_joystick.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_module.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_time.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_thread.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_init.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_joystick.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_monitor.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\win32_window.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glfw\src\wgl_context.c">
+      <Filter>Dependencies\GLFW</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\glad\src\glad.c">
+      <Filter>Dependencies\GLAD</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui.cpp">
+      <Filter>Dependencies\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp">
+      <Filter>Dependencies\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp">
+      <Filter>Dependencies\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp">
+      <Filter>Dependencies\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_glfw.cpp">
+      <Filter>Dependencies\ImGui</Filter>
+    </ClCompile>
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_opengl3.cpp">
+      <Filter>Dependencies\ImGui</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\geometry.hpp">
+      <Filter>Source\Geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="src\graphics.hpp">
+      <Filter>Source\Rendering</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="shaders\gallery.vert">
+      <Filter>Shaders</Filter>
+    </CustomBuild>
+    <CustomBuild Include="shaders\gallery.frag">
+      <Filter>Shaders</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README_中文.md">
+      <Filter>Documents</Filter>
+    </None>
+    <None Include="docs\VisualStudio打开与编译.md">
+      <Filter>Documents</Filter>
+    </None>
+    <None Include="docs\技术说明.md">
+      <Filter>Documents</Filter>
+    </None>
+    <None Include="THIRD_PARTY.md">
+      <Filter>Documents</Filter>
+    </None>
+  </ItemGroup>
+</Project>
